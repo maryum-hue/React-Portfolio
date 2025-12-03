@@ -1,0 +1,157 @@
+.skill-circle-container {
+  position: relative;
+  width: 680px;
+  height: 680px;
+  margin: auto;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: float 4s ease-in-out infinite;
+}
+
+.center-dot {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: linear-gradient(10deg, #a929ba, #0a0880, #e708c9);
+  box-shadow: 0 0 30px #e708c9;
+  background-image: url('../components/react-gif.gif');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.skill {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: black;
+  color: white;
+  font-size: 28px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 0 25px rgba(230, 8, 200, 0.5);
+  transition: 0.35s ease-in-out;
+  cursor: pointer;
+  overflow: visible; /* important */
+}
+
+/* 🔥 New glow behind each skill */
+.skill::after {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: linear-gradient(10deg, #a929ba, #0a0880, #e708c9);
+  background-image: url('../components/react-gif.gif');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0;           
+  transition: 0.4s ease;
+  z-index: -1;           
+}
+
+/* 🔻 Only show on hover */
+.skill:hover::after {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+
+
+
+/* positions */
+.html { top: 5px; left: 50%; transform: translateX(-50%); }
+.css { top: 90px; right: 5px;transform: translateX(5%); }
+.js { bottom: 126px; right: 5px; transform: translateX(5%);}
+.react { bottom: 5px; left: 50%; transform: translateX(-50%); }
+.bs { bottom: 140px; left: 5px;  transform: translateX(-1%);}
+.ts { top: 90px; left: 5px;transform: translateX(-1%); }
+
+/* ---------- TABLET (max-width: 900px) ---------- */
+@media (max-width: 900px) {
+  .skill-circle-container {
+    width: 480px;
+    height: 480px;
+  }
+
+  .center-dot {
+    width: 75px;
+    height: 75px;
+  }
+
+  .skill {
+    width: 140px;
+    height: 140px;
+    font-size: 20px;   /* smaller font */
+  }
+
+  .html { top: 5px; }
+  .css { top: 70px; right: 5px; }
+  .js { bottom: 90px; right: 5px; }
+  .react { bottom: 5px; }
+  .bs { bottom: 90px; left: 5px; }
+  .ts { top: 70px; left: 5px; }
+}
+
+/* ---------- MOBILE (max-width: 600px) ---------- */
+@media (max-width: 600px) {
+  .skill-circle-container {
+    width: 330px;
+    height: 330px;
+  }
+
+  .center-dot {
+    width: 55px;
+    height: 55px;
+  }
+
+  .skill {
+    width: 95px;
+    height: 95px;
+    font-size: 14px;   /* mobile font */
+    box-shadow: 0 0 10px rgba(230, 8, 201, 0.5);
+  }
+
+  .html { top: 0px; }
+  .css { top: 40px; right: -5px; }
+  .js { bottom: 55px; right: -5px; }
+  .react { bottom: 0px; }
+  .bs { bottom: 55px; left: -5px; }
+  .ts { top: 40px; left: -5px; }
+}
+
+/* ---------- SMALL MOBILE (max-width: 400px) ---------- */
+@media (max-width: 400px) {
+  .skill-circle-container {
+    width: 300px;
+    height: 300px;
+  }
+
+  .center-dot {
+    width: 50px;
+    height: 50px;
+  }
+
+  .skill {
+    width: 85px;
+    height: 85px;
+    font-size: 12px;   /* smallest font */
+  }
+}
+
+/* floating animation */
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+

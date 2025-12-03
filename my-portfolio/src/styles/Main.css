@@ -1,0 +1,204 @@
+.main-section {
+  width: 100%;
+  min-height: 80vh;
+  /* background-image: url('../../public/assets/Images/main-bg-cool.gif');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center; */
+  background: #000;
+  padding: 100px 10% 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+}
+
+/* LEFT TEXT */
+.main-content {
+  max-width: 550px;
+  animation: fadeIn 1s ease forwards;
+}
+
+.main-content h1 {
+  font-size: 3.2rem;
+  font-weight: 700;
+  background: linear-gradient(-100deg, #a929ba, #3c0880, #e708c9);
+  /* background-image: url('../../public/assets/Images/main-bg-cool.gif'); */
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 4s ease infinite;
+   cursor: pointer;
+}
+
+.main-content h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+  color: #eb32d2;
+  cursor: pointer;
+}
+
+.main-content p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  opacity: 0.9;
+  cursor: pointer;
+  margin-bottom: 30px;
+}
+
+/* BUTTONS */
+.main-btns {
+  display: flex;
+  gap: 1.2rem;
+}
+
+.main-btns a {
+  padding: 12px 25px;
+  background: #000000;
+  border-radius: 8px;
+  border: 1px solid white;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.main-btns a:hover {
+  transform: scale(1.07);
+  background: linear-gradient(-100deg, #a929ba, #3c0880, #e708c9);
+}
+
+/* IMAGE */
+.image-wrapper {
+  position: relative;
+  width: 460px;
+  height: 460px;
+}
+
+.image-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  /* background: linear-gradient(135deg, #a929ba, #132380, #e708c9); */
+  filter: blur(35px);
+  z-index: 0;        
+}
+
+.main-image {
+  width: 100%;
+  height: 100%;
+  background: url('https://i.pinimg.com/originals/61/8d/76/618d7625c8a10591d9e9f2fee3ad84d8.gif');
+  background-size: cover;
+  background-position: center;
+  border-radius: 50%;
+  position: relative;
+  z-index: 2;       
+}
+
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+/* ---------- TABLET (max-width: 1024px) ---------- */
+@media (max-width: 1024px) {
+  .main-section {
+    flex-direction: column;
+    padding: 80px 8% 40px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .main-content {
+    max-width: 100%;
+    margin-bottom: 40px;
+  }
+
+  .main-content h1 {
+    font-size: 2.8rem;
+  }
+
+  .main-content h2 {
+    font-size: 1.8rem;
+  }
+
+  .image-wrapper {
+    width: 350px;
+    height: 350px;
+    margin-top: 30px;
+  }
+}
+
+/* ---------- MOBILE (max-width: 600px) ---------- */
+@media (max-width: 500px) {
+  .main-section {
+    padding: 60px 5% 30px;
+  }
+
+  .main-content h1 {
+    font-size: 2.2rem;
+  }
+
+  .main-content h2 {
+    font-size: 1.5rem;
+  }
+
+  .main-content p {
+    font-size: 1rem;
+  }
+
+  .main-btns {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .image-wrapper {
+    width: 250px;
+    height: 250px;
+    margin-top: 25px;
+  }
+}
+
+/* ParticlesBackground.css */
+.particles-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+
+/* Add to Main.css */
+.glow-button {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.glow-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.6s ease;
+  z-index: -1;
+}
+
+.glow-button:hover::before {
+  left: 100%;
+}
